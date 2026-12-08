@@ -32,8 +32,8 @@
    */
   // Public Supabase client config (safe to expose anonKey; NEVER put service_role or bot token here)
   const SUPABASE_CONFIG = {
-    url: '', // Masalan: 'https://xyzcompany.supabase.co'
-    anonKey: '' // Masalan: 'eyJhbGciOi...'
+    url: 'https://rqzzajecazxvdlfbzarp.supabase.co', // Masalan: 'https://xyzcompany.supabase.co'
+    anonKey: 'sb_publishable_7wKrwEO_Rfkm7pRySQxN6g_mVU1u1s7' // Masalan: 'eyJhbGciOi...'
   };
 
   function isLiveBackendConfigured() {
