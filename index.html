@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUVERSE — Zamonaviy Onlayn Ta'lim va Kurslar Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-brand">EDU<span>VERSE</span></div>
+      <p class="preloader-text">Ta'lim ekotizimi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Ambient Background Orbs -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#bosh-sahifa" class="logo" data-route="home" aria-label="EDUVERSE Bosh sahifa">
+        <span class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="url(#logoGrad)" stroke-width="2.2" fill="rgba(139, 92, 246, 0.15)"/>
+            <path d="M9.5 11.5L14 9L18.5 11.5V16.5L14 19L9.5 16.5V11.5Z" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE"/>
+                <stop offset="1" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">EDU<span>VERSE</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Asosiy menyu">
+        <a href="#bosh-sahifa" class="nav-link active" data-scroll="bosh-sahifa">Bosh sahifa</a>
+        <a href="#kurslar" class="nav-link" data-scroll="kurslar">Barcha kurslar</a>
+        <a href="#yonalishlar" class="nav-link" data-scroll="yonalishlar">Yo'nalishlar</a>
+        <a href="#biz-haqimizda" class="nav-link" data-scroll="biz-haqimizda">Biz haqimizda</a>
+        <a href="#fikrlar" class="nav-link" data-scroll="fikrlar">O'quvchilar fikri</a>
+        <a href="#aloqa" class="nav-link" data-scroll="aloqa">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" aria-label="Mavzuni almashtirish" title="Tungi / Kunduzgi rejim">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="openCompareBtn" class="icon-btn" aria-label="Kurslarni solishtirish" title="Solishtirish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span id="compareCount" class="badge-count">0</span>
+        </button>
+
+        <button id="openCartBtn" class="icon-btn" aria-label="Savatni ochish" title="Savat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartCount" class="badge-count">0</span>
+        </button>
+
+        <div id="authButtons" class="auth-buttons">
+          <button id="openLoginBtn" class="btn btn-ghost btn-sm">Kirish</button>
+          <button id="openRegisterBtn" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</button>
+        </div>
+
+        <button id="openUserDashBtn" class="btn btn-glass btn-sm hidden">
+          <span class="user-dot"></span>
+          <span id="navUserName">Kabinet</span>
+        </button>
+
+        <button id="openAdminBtn" class="btn btn-outline-cyan btn-sm" title="Admin Demo Panel">Admin</button>
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Mobil menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="logo-text">EDU<span>VERSE</span></span>
+      <button id="closeMobileBtn" class="close-btn" aria-label="Menyuni yopish">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#bosh-sahifa" class="mobile-link" data-scroll="bosh-sahifa">Bosh sahifa</a>
+      <a href="#kurslar" class="mobile-link" data-scroll="kurslar">Barcha kurslar</a>
+      <a href="#yonalishlar" class="mobile-link" data-scroll="yonalishlar">Yo'nalishlar</a>
+      <a href="#biz-haqimizda" class="mobile-link" data-scroll="biz-haqimizda">Biz haqimizda</a>
+      <a href="#fikrlar" class="mobile-link" data-scroll="fikrlar">O'quvchilar fikri</a>
+      <a href="#aloqa" class="mobile-link" data-scroll="aloqa">Aloqa</a>
+    </nav>
+    <div class="mobile-auth-actions">
+      <button id="mobileLoginBtn" class="btn btn-ghost btn-block">Kirish</button>
+      <button id="mobileRegisterBtn" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+      <button id="mobileUserDashBtn" class="btn btn-glass btn-block hidden">Shaxsiy kabinet</button>
+      <button id="mobileAdminBtn" class="btn btn-outline-cyan btn-block">Admin Panel (DEMO)</button>
+    </div>
+  </div>
+
+  <!-- MAIN PUBLIC VIEW -->
+  <main id="mainView">
+    <!-- Hero Section -->
+    <section id="bosh-sahifa" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Zamonaviy kasblar akademiyasi • 9 ta yo'nalish
+          </div>
+          <h1 class="hero-title">
+            Kelajagingizni <span class="gradient-text">bugundan yarating!</span>
+          </h1>
+          <p class="hero-subtitle">
+            Zamonaviy kasblarni professional ustozlardan o'rganing va kelajagingiz uchun yangi imkoniyatlar yarating.
+          </p>
+          <div class="hero-cta">
+            <a href="#kurslar" class="btn btn-primary btn-lg" data-scroll="kurslar">
+              Kurslarni ko'rish
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button id="freeIntroBtn" class="btn btn-glass btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Bepul tanishish
+            </button>
+          </div>
+
+          <!-- Statistics Section -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number" data-target="9" data-suffix=" ta">0</div>
+              <div class="stat-label">Professional yo'nalish</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="100" data-suffix="+">0</div>
+              <div class="stat-label">O'quv materiallari</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="1000" data-suffix="+">0</div>
+              <div class="stat-label">O'quvchilar uchun platforma</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="270" data-suffix=" ta">0</div>
+              <div class="stat-label">Video darslar bazasi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card glass-card">
+            <div class="hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1759984782106-4b56d0aa05b8?auto=format&fit=crop&w=1200&q=80" alt="EDUVERSE onlayn ta'lim jarayoni" />
+              <div class="hero-badge-live">
+                <span class="live-dot"></span> 30 ta modul darslari
+              </div>
+            </div>
+            <div class="hero-card-body">
+              <div class="mini-progress-header">
+                <span>AI Engineering &amp; Fullstack</span>
+                <span class="cyan-text">2 ta modul • 30 dars</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 78%"></div>
+              </div>
+              <div class="hero-card-footer">
+                <div class="mentor-mini">
+                  <img src="https://images.unsplash.com/photo-1518818608552-195ed130cdf4?auto=format&fit=crop&w=200&q=80" alt="Mentor" />
+                  <div>
+                    <strong>Sardorbek Alimov</strong>
+                    <span>Senior Mentor</span>
+                  </div>
+                </div>
+                <span class="cert-pill">Rasmiy dastur</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-chip chip-top glass-card">
+            <span class="chip-icon">⚡</span>
+            <div>
+              <strong>Real loyihalar</strong>
+              <span>Portfolio bilan bitiring</span>
+            </div>
+          </div>
+          <div class="floating-chip chip-bottom glass-card">
+            <span class="chip-icon">🔒</span>
+            <div>
+              <strong>Himoyalangan darslar</strong>
+              <span>Tasdiqlangan kirish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Course Categories Section -->
+    <section id="yonalishlar" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">9 ta yo'nalish</span>
+          <h2 class="section-title">Professional <span class="gradient-text">ta'lim yo'nalishlari</span></h2>
+          <p class="section-desc">Har bir yo'nalish 2 ta modul va 30 ta tizimli video darsdan iborat mukammal o'quv dasturiga ega.</p>
+        </div>
+        <div id="categoriesGrid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured & All Courses Catalog -->
+    <section id="kurslar" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Kurslar katalogi</span>
+          <h2 class="section-title">Barcha <span class="gradient-text">professional kurslar</span></h2>
+          <p class="section-desc">O'zingizga mos kursni qidiring, narx va davomiylik bo'yicha saralang hamda ta'limni boshlang.</p>
+        </div>
+
+        <!-- Advanced Search & Filter Bar -->
+        <div class="catalog-controls glass-card">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="courseSearch" placeholder="Kurs nomi, yo'nalish, ustoz yoki mavzu bo'yicha qidirish..." aria-label="Kurs qidirish" />
+          </div>
+
+          <div class="select-group">
+            <select id="levelFilter" aria-label="Qiyinlik darajasi">
+              <option value="all">Barcha darajalar</option>
+              <option value="Boshlang'ich">Boshlang'ich</option>
+              <option value="O'rta">O'rta</option>
+              <option value="Professional">Professional</option>
+            </select>
+
+            <select id="priceFilter" aria-label="Narx oralig'i">
+              <option value="all">Barcha narxlar</option>
+              <option value="under800">800 000 so'mgacha</option>
+              <option value="800to1200">800 000 - 1 200 000 so'm</option>
+              <option value="above1200">1 200 000 so'mdan yuqori</option>
+            </select>
+
+            <select id="durationFilter" aria-label="Davomiyligi">
+              <option value="all">Barcha davomiylik</option>
+              <option value="short">35 soatgacha</option>
+              <option value="medium">35 - 45 soat</option>
+              <option value="long">45+ soat</option>
+            </select>
+
+            <select id="sortFilter" aria-label="Tartiblash">
+              <option value="popular">Eng mashhur</option>
+              <option value="newest">Eng yangi</option>
+              <option value="price-asc">Avval arzonlari</option>
+              <option value="price-desc">Avval qimmatlari</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="categoryFilterPills" class="filter-pills"></div>
+
+        <div id="coursesGrid" class="courses-grid"></div>
+
+        <div id="emptyCoursesState" class="empty-state glass-card hidden">
+          <p>Tanlangan filtrlar bo'yicha kurs topilmadi.</p>
+          <button id="resetFiltersBtn" class="btn btn-primary btn-sm">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="biz-haqimizda" class="section">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-tag">Biz haqimizda</span>
+          <h2 class="section-title">Nega aynan <span class="gradient-text">EDUVERSE?</span></h2>
+          <p class="about-text">
+            EDUVERSE — bu xalqaro standartlar asosida yaratilgan zamonaviy ta'lim platformasi. Har bir kurs nazariy bilimlar bilan cheklanib qolmay, real amaliy loyihalar, 30 ta tizimli video dars va tajribali ustozlar ko'magini o'z ichiga oladi.
+          </p>
+          <div class="features-list">
+            <div class="feature-card glass-card">
+              <div class="feature-icon">🎯</div>
+              <div>
+                <h3>2 modul • 30 ta dars</h3>
+                <p>1-modulda 10 ta fundamental, 2-modulda esa 20 ta chuqurlashtirilgan amaliy darslar.</p>
+              </div>
+            </div>
+            <div class="feature-card glass-card">
+              <div class="feature-icon">🛡️</div>
+              <div>
+                <h3>Xavfsiz to'lov nazorati</h3>
+                <p>To'lovlar administrator tomonidan tekshirilib, tasdiqlangandan so'ng kurs ochiladi.</p>
+              </div>
+            </div>
+            <div class="feature-card glass-card">
+              <div class="feature-icon">📊</div>
+              <div>
+                <h3>Progress kuzatuvi</h3>
+                <p>Har bir tugatilgan dars belgilab boriladi va umumiy o'zlashtirish foizi hisoblanadi.</p>
+              </div>
+            </div>
+            <div class="feature-card glass-card">
+              <div class="feature-icon">🤖</div>
+              <div>
+                <h3>Telegram xabarnomalar</h3>
+                <p>Yangi to'lov so'rovlari avtomatik ravishda administrator paneli va Telegram botga uzatishga tayyor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-box glass-card">
+          <h3 class="faq-heading">Ko'p so'raladigan savollar (FAQ)</h3>
+          <div id="faqList" class="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Reviews Section -->
+    <section id="fikrlar" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Demo sharhlar</span>
+          <h2 class="section-title">O'QUVCHILAR <span class="gradient-text">FIKRI</span></h2>
+          <p class="section-desc">Platformamizda tahsil olayotgan o'quvchilarning fikr-mulohazalari (namuna sifatida ko'rsatilgan).</p>
+        </div>
+
+        <div id="testimonialsGrid" class="testimonials-grid"></div>
+
+        <!-- Review Submission Form (Only for logged-in users with approved courses) -->
+        <div class="review-submit-wrap glass-card">
+          <div class="review-form-header">
+            <h3>Fikr qoldirish</h3>
+            <span id="reviewEligibilityHint" class="badge-info">Fikr qoldirish uchun tizimga kiring va kamida 1 ta kursni xarid qiling</span>
+          </div>
+          <form id="reviewForm" class="review-form">
+            <div class="review-form-row">
+              <div class="form-group">
+                <label for="reviewCourseSelect">Kursni tanlang</label>
+                <select id="reviewCourseSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="reviewRating">Baho (1 dan 5 gacha)</label>
+                <select id="reviewRating" required>
+                  <option value="5">★★★★★ (5 - A'lo)</option>
+                  <option value="4">★★★★☆ (4 - Yaxshi)</option>
+                  <option value="3">★★★☆☆ (3 - O'rtacha)</option>
+                  <option value="2">★★☆☆☆ (2 - Qoniqarli)</option>
+                  <option value="1">★☆☆☆☆ (1 - Past)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reviewComment">Fikringiz</label>
+              <textarea id="reviewComment" rows="3" required placeholder="Kurs haqidagi taassurotlaringizni yozing..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Fikrni yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="aloqa" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Aloqa</span>
+          <h2 class="section-title">Savollaringiz bormi? <span class="gradient-text">Bog'laning</span></h2>
+          <p class="about-text">
+            Kurslar, to'lov jarayoni yoki korporativ hamkorlik bo'yicha savollaringiz bo'lsa, bizga xabar qoldiring.
+          </p>
+          <div class="contact-cards">
+            <div class="contact-item glass-card">
+              <span>📍</span>
+              <div><strong>Manzil</strong><p>Toshkent sh., Amir Temur ko'chasi, 108-uy</p></div>
+            </div>
+            <div class="contact-item glass-card">
+              <span>📞</span>
+              <div><strong>Telefon</strong><p>+998 (71) 200-45-90</p></div>
+            </div>
+            <div class="contact-item glass-card">
+              <span>✉️</span>
+              <div><strong>Email</strong><p>support@eduverse.uz</p></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form glass-card">
+          <h3>Xabar yuborish</h3>
+          <div class="form-group">
+            <label for="contactName">Ismingiz</label>
+            <input type="text" id="contactName" required placeholder="Ismingizni kiriting" />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email yoki telefon</label>
+            <input type="text" id="contactEmail" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Xabaringiz</label>
+            <textarea id="contactMessage" rows="4" required placeholder="Xabaringiz matnini yozing..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Xabarni yuborish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED COURSE DETAILS & VIDEO LEARNING VIEW -->
+  <section id="courseDetailView" class="course-detail-view section hidden">
+    <div class="container" id="courseDetailContainer"></div>
+  </section>
+
+  <!-- DEDICATED USER DASHBOARD VIEW -->
+  <section id="userDashboardView" class="dashboard-view section hidden">
+    <div class="container" id="userDashboardContainer"></div>
+  </section>
+
+  <!-- DEDICATED ADMIN DASHBOARD VIEW -->
+  <section id="adminDashboardView" class="admin-view hidden">
+    <aside id="adminSidebar" class="admin-sidebar glass-card">
+      <div class="admin-brand">
+        <span class="logo-text">EDU<span>VERSE</span></span>
+        <span class="admin-badge">ADMIN DEMO</span>
+      </div>
+      <nav class="admin-nav" id="adminNav">
+        <button type="button" class="admin-nav-btn active" data-admin-tab="overview">📊 Dashboard</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="users">👥 Barcha foydalanuvchilar</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="courses">📚 Kurslarni boshqarish</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="payments">💳 To'lovlar</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="approvals">✅ To'lovlarni tasdiqlash <span id="pendingBadge" class="badge-inline">0</span></button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="reviews">💬 O'quvchilar fikri</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="stats">📈 Statistika</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="settings">⚙️ Sozlamalar</button>
+        <button type="button" class="admin-nav-btn exit-btn" data-admin-tab="exit">🚪 Chiqish</button>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar glass-card">
+        <button id="adminMobileToggle" class="btn btn-glass btn-sm">☰ Menyu</button>
+        <div class="admin-security-note">
+          ⚠️ Frontend Demo Rejim — Haqiqiy admin huquqlari va Telegram bot himoyalangan backend server orqali tekshiriladi.
+        </div>
+      </header>
+      <div id="adminContent" class="admin-content"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOM 404 PAGE VIEW -->
+  <section id="notFoundView" class="section hidden">
+    <div class="container">
+      <div class="not-found-box glass-card">
+        <h1 class="gradient-text">404</h1>
+        <h2>Sahifa topilmadi</h2>
+        <p>Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan.</p>
+        <button id="backHomeFrom404" class="btn btn-primary">Bosh sahifaga qaytish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="mainFooter" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#bosh-sahifa" class="logo" data-scroll="bosh-sahifa">
+          <span class="logo-text">EDU<span>VERSE</span></span>
+        </a>
+        <p>O'zbek tilidagi zamonaviy onlayn ta'lim va kasb o'rgatish platformasi.</p>
+        <div class="social-links">
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platforma</h4>
+        <a href="#bosh-sahifa" data-scroll="bosh-sahifa">Bosh sahifa</a>
+        <a href="#kurslar" data-scroll="kurslar">Barcha kurslar</a>
+        <a href="#yonalishlar" data-scroll="yonalishlar">Yo'nalishlar</a>
+        <a href="#biz-haqimizda" data-scroll="biz-haqimizda">Biz haqimizda</a>
+      </div>
+      <div class="footer-col">
+        <h4>Huquqiy hujjatlar</h4>
+        <button type="button" id="openPrivacyBtn" class="footer-btn-link">Maxfiylik siyosati</button>
+        <button type="button" id="openTermsBtn" class="footer-btn-link">Foydalanish shartlari</button>
+        <button type="button" id="test404Btn" class="footer-btn-link">404 sahifa namunasi</button>
+      </div>
+      <div class="footer-col">
+        <h4>Tezkor havolalar</h4>
+        <button type="button" id="footerUserDashBtn" class="footer-btn-link">O'quvchi kabineti</button>
+        <button type="button" id="footerAdminBtn" class="footer-btn-link">Admin boshqaruv paneli</button>
+        <button type="button" id="footerFavoritesBtn" class="footer-btn-link">Sevimli kurslar</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 EDUVERSE. Barcha huquqlar himoyalangan.</p>
+      <span>Frontend-only Demo • Backend API integratsiyasiga tayyor</span>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Register & Login) -->
+  <div id="authModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-content glass-card modal-md">
+      <button class="modal-close" data-close="authModal" aria-label="Yopish">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Kirish</button>
+        <button type="button" id="tabRegister" class="auth-tab">Ro'yxatdan o'tish</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <h3>Hisobga kirish</h3>
+        <p class="auth-sub">Demo hisob: <code>aziz@eduverse.uz</code> / <code>123456</code></p>
+        <div class="form-group">
+          <label for="loginIdentifier">Email yoki telefon raqami</label>
+          <input type="text" id="loginIdentifier" required placeholder="aziz@eduverse.uz yoki +998901234567" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Parol</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" required placeholder="Parolingizni kiriting" />
+            <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Parolni ko'rsatish">👁️</button>
+          </div>
+        </div>
+        <p id="loginError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <h3>Ro'yxatdan o'tish</h3>
+        <p class="auth-sub">Demo rejim: hisob ma'lumotlari brauzerning localStorage xotirasida saqlanadi.</p>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regFirstName">Ism</label>
+            <input type="text" id="regFirstName" required placeholder="Azizbek" />
+          </div>
+          <div class="form-group">
+            <label for="regLastName">Familiya</label>
+            <input type="text" id="regLastName" required placeholder="Karimov" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Telefon raqami</label>
+          <input type="tel" id="regPhone" required placeholder="+998901234567" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" required placeholder="aziz@mail.uz" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword">Parol</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" required minlength="6" placeholder="Kamida 6 belgi" />
+              <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Parolni ko'rsatish">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Parolni tasdiqlash</label>
+            <div class="password-wrap">
+              <input type="password" id="regConfirmPassword" required minlength="6" placeholder="Parolni takrorlang" />
+              <button type="button" class="toggle-pass" data-target="regConfirmPassword" aria-label="Parolni ko'rsatish">👁️</button>
+            </div>
+          </div>
+        </div>
+        <p id="registerError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment / Checkout Modal -->
+  <div id="paymentModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="paymentModal"></div>
+    <div class="modal-content glass-card modal-lg">
+      <button class="modal-close" data-close="paymentModal" aria-label="Yopish">&times;</button>
+      <div id="paymentModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Course Comparison Modal -->
+  <div id="compareModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="compareModal"></div>
+    <div class="modal-content glass-card modal-xl">
+      <button class="modal-close" data-close="compareModal" aria-label="Yopish">&times;</button>
+      <div id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Generic Info / Confirmation Modal -->
+  <div id="infoModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="infoModal"></div>
+    <div class="modal-content glass-card modal-md">
+      <button class="modal-close" data-close="infoModal" aria-label="Yopish">&times;</button>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel glass-card">
+      <div class="cart-header">
+        <h3>Xarid savati</h3>
+        <button id="closeCartBtn" class="close-btn" aria-label="Savatni yopish">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-summary">
+          <div class="summary-line total"><span>Jami summa:</span><span id="cartTotal">0 so'm</span></div>
+        </div>
+        <button id="cartCheckoutBtn" class="btn btn-primary btn-block">To'lovga o'tish</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
